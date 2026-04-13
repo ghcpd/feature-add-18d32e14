@@ -182,7 +182,4 @@ class ColorTable(PrettyTable):
 
     def get_string(self, **kwargs) -> str:
         result = super().get_string(**kwargs)
-        # Apply default color prefix so the entire table output is properly
-        # wrapped in the theme's default color from the very first character
-        prefix = self._theme.default_color
-        return prefix + result + RESET_CODE
+        return result + RESET_CODE
