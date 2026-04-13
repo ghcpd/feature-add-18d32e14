@@ -1,0 +1,887 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `28db88d6-1295-4326-9309-0918344f314b`  
+> - **Started:** 4/13/2026, 5:42:05 AM  
+> - **Duration:** 1m 21s  
+> - **Exported:** 4/13/2026, 5:43:26 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_b7230366.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `bash`
+
+**Read task instructions**
+
+$ cat /tmp/prompt_b7230366.txt
+
+<details>
+<summary>50 lines</summary>
+
+````
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo  (read & edit files here)
+- Docker container: bugbash-f7af2f7f  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Colored tables now have extra escape characters at the start of the output
+
+After updating to the latest version, I noticed that the string output of my colored tables has changed. I'm using the OCEAN theme for my terminal dashboards, and now when I compare the output to what I had saved before, there are extra characters at the very beginning of the table string.
+
+Previously, printing a simple table like:
+
+```python
+from prettytable.colortable import ColorTable, Themes
+
+table = ColorTable(["Name", "Score"], theme=Themes.OCEAN)
+table.add_row(["Alice", 95])
+print(repr(str(table)[:10]))
+```
+
+would start with the junction/border color code directly. Now it seems like there's an additional color escape code prepended to the entire output. The visible rendering in the terminal looks mostly the same, but any tooling that parses or compares the raw ANSI string output breaks.
+
+This affects all the built-in themes (OCEAN, EARTH, HIGH_CONTRAST, etc.) — basically any theme that has a non-empty default color. The DEFAULT theme with no colors seems fine.
+
+I'm using this in a CI pipeline where I snapshot table outputs for regression testing, and all my themed table snapshots are now failing because the raw string is different. The tables still look right visually in the terminal, so this might be a change in how the color codes are structured rather than a visual bug.
+
+Maybe a dependency update changed something about the escape sequence handling? Or perhaps there's a new initialization step that's adding redundant color codes? I'm not sure — my tables render okay visually but the underlying string representation is definitely different from what it used to be.
+
+Environment: Python 3.10 on Ubuntu 22.04, installed via pip.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-f7af2f7f bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-f7af2f7f bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+   - The test should FAIL on the current code and PASS after your fix.
+   - Run the test to confirm it fails.
+4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo.
+5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-f7af2f7f bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] -xvs"
+6. **Iterate** until all tests pass.
+7. **Remove Your Verification Test**: Revert ALL test changes.
+   Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo to revert each test file.
+8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo && git diff` to output the final patch
+   (bug fix only, no test additions).
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- The verification test is for development only — remove it before the final patch.
+- Ensure ALL existing tests still pass.
+<exited with exit code 0>
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 11s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/src.**
+
+/tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/src
+
+```
+prettytable
+```
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `bash`
+
+**Check recent commits**
+
+$ cd /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo && git --no-pager log --oneline -10
+
+```
+2348879 (HEAD -> main) Buggy baseline (mutation applied)
+7f11f4d Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/src/prettytable.**
+
+/tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/src/prettytable
+
+<details>
+<summary>6 lines</summary>
+
+```
+__init__.py
+__main__.py
+_version.py
+colortable.py
+prettytable.py
+py.typed
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `bash`
+
+**Check what changed in buggy commit**
+
+$ cd /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo && git --no-pager diff HEAD~1 --stat
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `bash`
+
+**Check buggy diff**
+
+$ cd /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo && git --no-pager diff HEAD~1
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### 💬 Copilot
+
+Hmm, no diff. Let me look at the colortable source directly and understand the behavior.
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/src/prettytable/colortable.py.**
+
+/tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/src/prettytable/colortable.py
+
+<details>
+<summary>189 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. import re
+4. 
+5. from .prettytable import PrettyTable
+6. 
+7. try:
+8.     from colorama import init
+9. 
+10.     init()
+11. except ImportError:
+12.     pass
+13. 
+14. 
+15. RESET_CODE = "\x1b[0m"
+16. 
+17. # Mapping of common color names to ANSI codes
+18. _NAMED_COLORS: dict[str, str] = {
+19.     "black": "30",
+20.     "red": "31",
+21.     "green": "32",
+22.     "yellow": "33",
+23.     "blue": "34",
+24.     "magenta": "35",
+25.     "cyan": "36",
+26.     "white": "37",
+27.     "bright_black": "90",
+28.     "bright_red": "91",
+29.     "bright_green": "92",
+30.     "bright_yellow": "93",
+31.     "bright_blue": "94",
+32.     "bright_magenta": "95",
+33.     "bright_cyan": "96",
+34.     "bright_white": "97",
+35. }
+36. 
+37. _HEX_COLOR_RE = re.compile(r"^#([0-9a-fA-F]{6})$")
+38. 
+39. 
+40. class Theme:
+41.     def __init__(
+42.         self,
+43.         default_color: str = "",
+44.         vertical_char: str = "|",
+45.         vertical_color: str = "",
+46.         horizontal_char: str = "-",
+47.         horizontal_color: str = "",
+48.         junction_char: str = "+",
+49.         junction_color: str = "",
+50.         header_color: str = "",
+51.     ) -> None:
+52.         self.default_color = Theme.format_code(default_color)
+53.         self.vertical_char = vertical_char
+54.         self.vertical_color = Theme.format_code(vertical_color)
+55.         self.horizontal_char = horizontal_char
+56.         self.horizontal_color = Theme.format_code(horizontal_color)
+57.         self.junction_char = junction_char
+58.         self.junction_color = Theme.format_code(junction_color)
+59.         self.header_color = Theme.format_code(header_color)
+60. 
+61.     @staticmethod
+62.     def format_code(s: str) -> str:
+63.         """Takes string and intelligently puts it into an ANSI escape sequence.
+64. 
+65.         Supports:
+66.         - Empty/whitespace strings → empty string (no color)
+67.         - Raw ANSI escape sequences (e.g. ``\\x1b[31m``) → passed through
+68.         - Plain ANSI numeric codes (e.g. ``"31"``, ``"38;5;223"``) → wrapped
+69.         - Named colors (e.g. ``"red"``, ``"bright_cyan"``) → mapped to ANSI
+70.         - RGB hex colors (e.g. ``"#FF5733"``) → converted to 24-bit ANSI
+71.         """
+72.         if s.strip() == "":
+73.             return ""
+74.         elif s.startswith("\x1b["):
+75.             return s
+76.         # Support named colors
+77.         lower = s.strip().lower()
+78.         if lower in _NAMED_COLORS:
+79.             return f"\x1b[{_NAMED_COLORS[lower]}m"
+80.         # Support RGB hex colors like "#FF5733"
+81.         hex_match = _HEX_COLOR_RE.match(s.strip())
+82.         if hex_match:
+83.             hex_str = hex_match.group(1)
+84.             r = int(hex_str[0:2], 16)
+85.             g = int(hex_str[2:4], 16)
+86.             b = int(hex_str[4:6], 16)
+87.             return f"\x1b[38;2;{r};{g};{b}m"
+88.         return f"\x1b[{s}m"
+89. 
+90. 
+91. class Themes:
+92.     DEFAULT = Theme()
+93.     DYSLEXIA_FRIENDLY = Theme(
+94.         default_color="38;5;223",
+95.         vertical_color="38;5;22",
+96.         horizontal_color="38;5;22",
+97.         junction_color="38;5;58",
+98.     )
+99.     EARTH = Theme(
+100.         default_color="33",
+101.         vertical_color="38;5;94",
+102.         horizontal_color="38;5;22",
+103.         junction_color="38;5;130",
+104.     )
+105.     GLARE_REDUCTION = Theme(
+106.         default_color="38;5;252",
+107.         vertical_color="38;5;240",
+108.         horizontal_color="38;5;240",
+109.         junction_color="38;5;246",
+110.     )
+111.     HIGH_CONTRAST = Theme(
+112.         default_color="97",
+113.         vertical_color="91",
+114.         horizontal_color="94",
+115.         junction_color="93",
+116.     )
+117.     LAVENDER = Theme(
+118.         default_color="38;5;183",
+119.         vertical_color="35",
+120.         horizontal_color="38;5;147",
+121.         junction_color="38;5;219",
+122.     )
+123.     OCEAN = Theme(
+124.         default_color="96",
+125.         vertical_color="34",
+126.         horizontal_color="34",
+127.         junction_color="36",
+128.     )
+129.     OCEAN_DEEP = Theme(
+130.         default_color="96",
+131.         vertical_color="34",
+132.         horizontal_color="36",
+133.         junction_color="94",
+134.     )
+135.     PASTEL = Theme(
+136.         default_color="38;5;223",
+137.         vertical_color="38;5;152",
+138.         horizontal_color="38;5;187",
+139.         junction_color="38;5;157",
+140.     )
+141. 
+142. 
+143. class ColorTable(PrettyTable):
+144.     def __init__(self, field_names=None, **kwargs) -> None:
+145.         super().__init__(field_names=field_names, **kwargs)
+146.         # TODO: Validate option
+147. 
+148.         self.theme = kwargs.get("theme") or Themes.DEFAULT
+149. 
+150.     @property
+151.     def theme(self) -> Theme:
+152.         return self._theme
+153. 
+154.     @theme.setter
+155.     def theme(self, value: Theme) -> None:
+156.         self._theme = value
+157.         self.update_theme()
+158. 
+159.     def update_theme(self) -> None:
+160.         theme = self._theme
+161. 
+162.         self._vertical_char = (
+163.             theme.vertical_color
+164.             + theme.vertical_char
+165.             + RESET_CODE
+166.             + theme.default_color
+167.         )
+168. 
+169.         self._horizontal_char = (
+170.             theme.horizontal_color
+171.             + theme.horizontal_char
+172.             + RESET_CODE
+173.             + theme.default_color
+174.         )
+175. 
+176.         self._junction_char = (
+177.             theme.junction_color
+178.             + theme.junction_char
+179.             + RESET_CODE
+180.             + theme.default_color
+181.         )
+182. 
+183.     def get_string(self, **kwargs) -> str:
+184.         result = super().get_string(**kwargs)
+185.         # Apply default color prefix so the entire table output is properly
+186.         # wrapped in the theme's default color from the very first character
+187.         prefix = self._theme.default_color
+188.         return prefix + result + RESET_CODE
+189.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/tests/test_colortable.py.**
+
+/tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/tests/test_colortable.py
+
+<details>
+<summary>178 lines</summary>
+
+```
+1. from __future__ import annotations
+2. 
+3. import pytest
+4. from test_prettytable import CITY_DATA, CITY_DATA_HEADER
+5. 
+6. from prettytable.colortable import RESET_CODE, ColorTable, Theme, Themes
+7. 
+8. TYPE_CHECKING = False
+9. if TYPE_CHECKING:
+10.     from prettytable import PrettyTable
+11. 
+12. 
+13. @pytest.fixture
+14. def row_colortable() -> PrettyTable:
+15.     table = ColorTable()
+16.     table.field_names = CITY_DATA_HEADER
+17.     for row in CITY_DATA:
+18.         table.add_row(row)
+19.     return table
+20. 
+21. 
+22. @pytest.fixture
+23. def color_theme() -> Theme:
+24.     return Theme(
+25.         default_color="31",
+26.         vertical_color="32",
+27.         horizontal_color="33",
+28.         junction_color="34",
+29.     )
+30. 
+31. 
+32. class TestColorTable:
+33.     def test_themeless(
+34.         self, row_prettytable: PrettyTable, row_colortable: ColorTable
+35.     ) -> None:
+36.         # Not worth the logic customizing the reset code
+37.         # For now we'll just get rid of it
+38.         assert (
+39.             row_colortable.get_string().replace(RESET_CODE, "")
+40.             == row_prettytable.get_string()
+41.         )
+42. 
+43.     def test_theme_setter(self, color_theme: Theme) -> None:
+44.         table1 = ColorTable(theme=color_theme)
+45. 
+46.         table2 = ColorTable()
+47.         table2.theme = color_theme
+48. 
+49.         assert table1.theme == table2.theme
+50. 
+51.         dict1 = table1.__dict__
+52.         dict2 = table2.__dict__
+53. 
+54.         # So we don't compare functions
+55.         for func in ("_sort_key", "_row_filter"):
+56.             del dict1[func]
+57.             del dict2[func]
+58. 
+59.         assert dict1 == dict2
+60. 
+61. 
+62. class TestFormatCode:
+63.     def test_basic(self) -> None:
+64.         assert Theme.format_code("31") == "\x1b[31m"
+65. 
+66.     def test_prefix(self) -> None:
+67.         assert Theme.format_code("\x1b[35m") == "\x1b[35m"
+68. 
+69.     def test_escapes(self) -> None:
+70.         assert Theme.format_code("\033[41m") == "\x1b[41m"
+71.         assert Theme.format_code("\u001b[41m") == "\x1b[41m"
+72. 
+73.     def test_empty(self) -> None:
+74.         assert Theme.format_code("") == ""
+75. 
+76.     def test_stripped(self) -> None:
+77.         assert Theme.format_code("\t\t     \t") == ""
+78. 
+79.     def test_multiple(self) -> None:
+80.         assert Theme.format_code("30;42") == "\x1b[30;42m"
+81.         assert Theme.format_code("\x1b[30;42m") == "\x1b[30;42m"
+82. 
+83. 
+84. class TestColorTableRendering:
+85.     """Tests for the rendering of the color table
+86. 
+87.     Methods
+88.     -------
+89.     test_color_table_rendering
+90.         Tests the color table rendering using the default alignment (`'c'`)
+91.     """
+92. 
+93.     @pytest.mark.parametrize(
+94.         ["with_title", "with_header"],
+95.         [
+96.             (False, True),  # the default
+97.             (True, True),  # titled
+98.             (True, False),  # titled, no header
+99.             (True, True),  # both title and header
+100.         ],
+101.     )
+102.     def test_color_table_rendering(self, with_title: bool, with_header: bool) -> None:
+103.         """Tests the color table rendering using the default alignment (`'c'`)"""
+104.         chars = {
+105.             "+": "\x1b[36m+\x1b[0m\x1b[96m",
+106.             "-": "\x1b[34m-\x1b[0m\x1b[96m",
+107.             "|": "\x1b[34m|\x1b[0m\x1b[96m",
+108.             " ": " ",
+109.         }
+110. 
+111.         plus = chars.get("+")
+112.         minus = chars.get("-")
+113.         pipe = chars.get("|")
+114.         space = chars.get(" ")
+115.         assert isinstance(plus, str)
+116.         assert isinstance(minus, str)
+117.         assert isinstance(pipe, str)
+118.         assert isinstance(space, str)
+119. 
+120.         # +-----------------------+
+121.         # |        Efforts        |
+122.         # +---+---+---+---+---+---+
+123.         # | A | B | C | D | E | f |
+124.         # +---+---+---+---+---+---+
+125.         # | 1 | 2 | 3 | 4 | 5 | 6 |
+126.         # +---+---+---+---+---+---+
+127. 
+128.         header = (
+129.             plus + minus * 23 + plus,
+130.             pipe + space * 8 + "Efforts" + space * 8 + pipe,
+131.             (plus + minus * 3) * 6 + plus,
+132.         )
+133. 
+134.         body = (
+135.             "".join(pipe + space + char + space for char in "ABCDEF") + pipe,
+136.             (plus + minus * 3) * 6 + plus,
+137.             "".join(pipe + space + char + space for char in "123456") + pipe,
+138.             (plus + minus * 3) * 6 + plus,
+139.         )
+140. 
+141.         if with_title:
+142.             header_str = str("\n".join(header))
+143.         else:
+144.             header_str = str(header[2])
+145.         if with_header:
+146.             body_str = str("\n".join(body))
+147.         else:
+148.             body_str = str("\n".join(body[2:]))
+149. 
+150.         table = ColorTable(
+151.             ("A", "B", "C", "D", "E", "F"),
+152.             theme=Themes.OCEAN,
+153.         )
+154. 
+155.         if with_title:
+156.             table.title = "Efforts"
+157.         table.header = with_header
+158.         table.add_row([1, 2, 3, 4, 5, 6])
+159. 
+160.         expected = f"{header_str}\n{body_str}\x1b[0m"
+161.         result = str(table)
+162. 
+163.         assert expected == result
+164. 
+165.     def test_all_themes(self) -> None:
+166.         """Tests rendering with all available themes"""
+167.         table = ColorTable(
+168.             ("A", "B", "C", "D", "E", "F"),
+169.         )
+170.         table.title = "Theme Test"
+171.         table.add_row([1, 2, 3, 4, 5, 6])
+172. 
+173.         for theme in vars(Themes).values():
+174.             if isinstance(theme, Theme):
+175.                 table.theme = theme
+176.                 result = str(table)
+177.                 assert result  # Simple check to ensure rendering doesn't fail
+178.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 45s</sub>
+
+### 💬 Copilot
+
+Now I can see the bug. In `get_string()` (line 187-188), the method prepends `self._theme.default_color` as a prefix to the entire output. But the junction/border characters already include the default color in `update_theme()`. The test expects no prefix — just the table content followed by `RESET_CODE`.
+
+Let me verify by running the tests first:
+
+---
+
+<sub>⏱️ 46s</sub>
+
+### ✅ `bash`
+
+**Run failing tests**
+
+$ docker exec bugbash-f7af2f7f bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering -xvs 2>&1 | head -60"
+
+<details>
+<summary>53 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-7.1.0, lazy-fixtures-1.4.0
+collecting ... collected 4 items
+
+tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] FAILED
+
+=================================== FAILURES ===================================
+________ TestColorTableRendering.test_color_table_rendering[False-True] ________
+
+self = <test_colortable.TestColorTableRendering object at 0x71dd0d1585b0>
+with_title = False, with_header = True
+
+    @pytest.mark.parametrize(
+        ["with_title", "with_header"],
+        [
+            (False, True),  # the default
+            (True, True),  # titled
+            (True, False),  # titled, no header
+            (True, True),  # both title and header
+        ],
+    )
+    def test_color_table_rendering(self, with_title: bool, with_header: bool) -> None:
+        """Tests the color table rendering using the default alignment (`'c'`)"""
+        chars = {
+            "+": "\x1b[36m+\x1b[0m\x1b[96m",
+            "-": "\x1b[34m-\x1b[0m\x1b[96m",
+            "|": "\x1b[34m|\x1b[0m\x1b[96m",
+            " ": " ",
+        }
+    
+        plus = chars.get("+")
+        minus = chars.get("-")
+        pipe = chars.get("|")
+        space = chars.get(" ")
+        assert isinstance(plus, str)
+        assert isinstance(minus, str)
+        assert isinstance(pipe, str)
+        assert isinstance(space, str)
+    
+        # +-----------------------+
+        # |        Efforts        |
+        # +---+---+---+---+---+---+
+        # | A | B | C | D | E | f |
+        # +---+---+---+---+---+---+
+        # | 1 | 2 | 3 | 4 | 5 | 6 |
+        # +---+---+---+---+---+---+
+    
+        header = (
+            plus + minus * 23 + plus,
+            pipe + space * 8 + "Efforts" + space * 8 + pipe,
+            (plus + minus * 3) * 6 + plus,
+        )
+    
+        body = (
+            "".join(pipe + space + char + space for char in "ABCDEF") + pipe,
+            (plus + minus * 3) * 6 + plus,
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### 💬 Copilot
+
+Tests fail as expected. Now let me write a quick verification test, then fix the bug.
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### ✅ `bash`
+
+**Reproduce the bug**
+
+$ docker exec bugbash-f7af2f7f bash -c "cd /repo && python3 -c \"
+from prettytable.colortable import ColorTable, Themes
+table = ColorTable(['Name', 'Score'], theme=Themes.OCEAN)
+table.add_row(['Alice', 95])
+s = str(table)
+print('First 20 chars repr:', repr(s[:20]))
+print('Starts with default_color?', s.startswith('\x1b[96m'))
+print('Starts with junction?', s.startswith('\x1b[36m'))
+\""
+
+```
+First 20 chars repr: '\x1b[96m\x1b[36m+\x1b[0m\x1b[96m'
+Starts with default_color? True
+Starts with junction? False
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### 💬 Copilot
+
+Confirmed: the output starts with `\x1b[96m` (the default color prefix) before the junction character. The fix is to remove the redundant prefix from `get_string()`, since the junction/border chars already reset to the default color.
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/src/prettytable/colortable.py.**
+
+/tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/src/prettytable/colortable.py
+
+```
+File /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo/src/prettytable/colortable.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 7s</sub>
+
+### ✅ `bash`
+
+**Run tests after fix**
+
+$ docker exec bugbash-f7af2f7f bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] -xvs 2>&1"
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-7.1.0, lazy-fixtures-1.4.0
+collecting ... collected 4 items
+
+tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] PASSED
+tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] PASSED
+tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] PASSED
+tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] PASSED
+
+============================== 4 passed in 0.03s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### 💬 Copilot
+
+All 4 tests pass. Let me also run the full colortable test suite to make sure nothing else breaks:
+
+---
+
+<sub>⏱️ 1m 12s</sub>
+
+### ✅ `bash`
+
+**Run full colortable tests**
+
+$ docker exec bugbash-f7af2f7f bash -c "cd /repo && python3 -m pytest tests/test_colortable.py -xvs 2>&1"
+
+<details>
+<summary>22 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: cov-7.1.0, lazy-fixtures-1.4.0
+collecting ... collected 13 items
+
+tests/test_colortable.py::TestColorTable::test_themeless PASSED
+tests/test_colortable.py::TestColorTable::test_theme_setter PASSED
+tests/test_colortable.py::TestFormatCode::test_basic PASSED
+tests/test_colortable.py::TestFormatCode::test_prefix PASSED
+tests/test_colortable.py::TestFormatCode::test_escapes PASSED
+tests/test_colortable.py::TestFormatCode::test_empty PASSED
+tests/test_colortable.py::TestFormatCode::test_stripped PASSED
+tests/test_colortable.py::TestFormatCode::test_multiple PASSED
+tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] PASSED
+tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] PASSED
+tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] PASSED
+tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] PASSED
+tests/test_colortable.py::TestColorTableRendering::test_all_themes PASSED
+
+============================== 13 passed in 0.04s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### 💬 Copilot
+
+All 13 tests pass. Now the final diff:
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_feature-add-18d32e14_claude-opus-4.6_4vrbkhmd/repo && git diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/src/prettytable/colortable.py b/src/prettytable/colortable.py
+index 1c96aee..1d1e13b 100644
+--- a/src/prettytable/colortable.py
++++ b/src/prettytable/colortable.py
+@@ -182,7 +182,4 @@ class ColorTable(PrettyTable):
+ 
+     def get_string(self, **kwargs) -> str:
+         result = super().get_string(**kwargs)
+-        # Apply default color prefix so the entire table output is properly
+-        # wrapped in the theme's default color from the very first character
+-        prefix = self._theme.default_color
+-        return prefix + result + RESET_CODE
++        return result + RESET_CODE
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 21s</sub>
+
+### 💬 Copilot
+
+**Fix:** Removed the redundant `default_color` prefix in `ColorTable.get_string()`. The junction, horizontal, and vertical characters already reset to the default color via `update_theme()`, so prepending the default color again was adding an extra escape sequence at the start of every themed table output.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
