@@ -1,0 +1,65 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_feature-add-18d32e14_claude-sonnet-4.6_cbe2mw51/repo  (read & edit files here)
+- Docker container: bugbash-ba4a8db2  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Colored tables now have extra escape characters at the start of the output
+
+After updating to the latest version, I noticed that the string output of my colored tables has changed. I'm using the OCEAN theme for my terminal dashboards, and now when I compare the output to what I had saved before, there are extra characters at the very beginning of the table string.
+
+Previously, printing a simple table like:
+
+```python
+from prettytable.colortable import ColorTable, Themes
+
+table = ColorTable(["Name", "Score"], theme=Themes.OCEAN)
+table.add_row(["Alice", 95])
+print(repr(str(table)[:10]))
+```
+
+would start with the junction/border color code directly. Now it seems like there's an additional color escape code prepended to the entire output. The visible rendering in the terminal looks mostly the same, but any tooling that parses or compares the raw ANSI string output breaks.
+
+This affects all the built-in themes (OCEAN, EARTH, HIGH_CONTRAST, etc.) — basically any theme that has a non-empty default color. The DEFAULT theme with no colors seems fine.
+
+I'm using this in a CI pipeline where I snapshot table outputs for regression testing, and all my themed table snapshots are now failing because the raw string is different. The tables still look right visually in the terminal, so this might be a change in how the color codes are structured rather than a visual bug.
+
+Maybe a dependency update changed something about the escape sequence handling? Or perhaps there's a new initialization step that's adding redundant color codes? I'm not sure — my tables render okay visually but the underlying string representation is definitely different from what it used to be.
+
+Environment: Python 3.10 on Ubuntu 22.04, installed via pip.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-ba4a8db2 bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-add-18d32e14_claude-sonnet-4.6_cbe2mw51/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-ba4a8db2 bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-18d32e14_claude-sonnet-4.6_cbe2mw51/repo.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+   - The test should FAIL on the current code and PASS after your fix.
+   - Run the test to confirm it fails.
+4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-18d32e14_claude-sonnet-4.6_cbe2mw51/repo.
+5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-ba4a8db2 bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] -xvs"
+6. **Iterate** until all tests pass.
+7. **Remove Your Verification Test**: Revert ALL test changes.
+   Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-18d32e14_claude-sonnet-4.6_cbe2mw51/repo to revert each test file.
+8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-18d32e14_claude-sonnet-4.6_cbe2mw51/repo && git diff` to output the final patch
+   (bug fix only, no test additions).
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- The verification test is for development only — remove it before the final patch.
+- Ensure ALL existing tests still pass.
